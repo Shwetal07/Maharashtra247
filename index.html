@@ -151,7 +151,7 @@ const cl=()=>{$("md").classList.remove("on");$("mi").innerHTML=""};$("mx").oncli
 $("sf").onsubmit=e=>{e.preventDefault();const t="नमस्कार, महाराष्ट्र बातम्या 24x7 साठी बातमी:\n"+$("sm").value+($("sn").value?"\n- "+$("sn").value:"");open("https://wa.me/919850302488?text="+encodeURIComponent(t),"_blank")};
 addEventListener("scroll",()=>$("top").classList.toggle("on",scrollY>600),{passive:true});$("top").onclick=()=>scrollTo({top:0});
 view=location.hash==="#contact"?"contact":"news";$("nv").hidden=view!=="news";$("cv").hidden=view!=="contact";nav();render();
-fetch("news.json?"+Math.floor(Date.now()/9e5)).then(r=>r.json()).then(d=>{items=d.items||[];loaded=true;render()}).catch(()=>{loaded=true;items=[];render();$("em").hidden=false;$("em").textContent="बातम्या लोड होऊ शकल्या नाहीत."});
+fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{items=d.items||[];loaded=true;render()}).catch(()=>{loaded=true;items=[];render();$("em").hidden=false;$("em").textContent="बातम्या लोड होऊ शकल्या नाहीत."});
 </script>
 </body>
 </html>
