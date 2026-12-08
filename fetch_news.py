@@ -13,14 +13,18 @@ feedparser.USER_AGENT = 'Mozilla/5.0 (compatible; Maharashtra247Bot/1.0)'
 
 ROOT = Path(__file__).parent
 MAX_ITEMS, SNIPPET, KEEP_DAYS = 600, 200, 14
-KEYWORDS = {  # first match wins, order matters
- "क्रीडा": ["क्रिकेट", "सामना", "आयपीएल", "खेळाडू", "फुटबॉल", "ऑलिम्पिक", "कबड्डी"],
- "मनोरंजन": ["चित्रपट", "अभिनेत", "अभिनेत्री", "बॉलिवूड", "मालिका", "सिनेमा"],
- "क्राईम": ["अटक", "हत्या", "गुन्हा", "पोलीस", "चोरी", "अपघात", "फसवणूक"],
- "राजकारण": ["मुख्यमंत्री", "भाजप", "काँग्रेस", "शिवसेना", "राष्ट्रवादी", "निवडणूक", "आमदार", "खासदार", "मंत्री"],
- "व्यवसाय": ["शेअर", "सेन्सेक्स", "निफ्टी", "सोने", "बाजार", "अर्थसंकल्प", "रुपया"],
+PLACES = {  # which town/region tab a story belongs to (first match wins)
  "नाशिक": ["नाशिक"], "पुणे": ["पुणे", "पिंपरी"], "नागपूर": ["नागपूर"], "मुंबई": ["मुंबई", "ठाणे"],
+ "भंडारा": ["भंडारा", "भंडाऱ्या"], "साकोली": ["साकोली"], "उमरेड": ["उमरेड"],
 }
+KEYWORDS = PLACES
+CRIME = ["अटक", "आरोपी", "हत्या", "खून", "गुन्हा", "गुन्हे", "पोलीस", "पोलिस", "चोरी", "चोरट", "दरोडा", "फसवणूक", "बलात्कार",
+ "विनयभंग", "अत्याचार", "मारहाण", "तस्करी", "अपहरण", "अपघात", "एफआयआर", "गोळीबार", "छापा", "लाच", "सायबर", "ठार", "बेड्या", "कारवाई"]
+def is_crime(text): return any(w in text for w in CRIME)
+PIN_DAYS = 7  # your own stories stay at the very top for this many days
+def rank(x):
+    pinned = x.get("own") and x["ts"] > (time.time() - PIN_DAYS * 86400) * 1000
+    return (0 if pinned else 1, -x["ts"])
 def clean(t):
     t = re.sub(r"<[^>]+>", " ", html.unescape(t or ""))
     return re.sub(r"\s+", " ", t).strip()
@@ -137,7 +141,7 @@ def load_feeds():
     for f in feeds:  # "gnews": "town name" -> Google News Marathi search feed
         if f.get("gnews"):
             f["url"] = "https://news.google.com/rss/search?q=" + quote(f["gnews"] + " when:7d") + "&hl=mr&gl=IN&ceid=IN:mr"
-            f["type"] = "news"; f.setdefault("force", True); f.setdefault("cat", f["gnews"]); f.setdefault("name", "Google News – " + f["gnews"])
+            f["type"] = "news"; f.setdefault("force", True); f.setdefault("trusted", True); f.setdefault("cat", f["gnews"]); f.setdefault("name", "Google News – " + f["gnews"])
         else:
             f["url"] = quote(f["url"], safe=":/?&=%+@")
     return feeds
@@ -158,6 +162,7 @@ def run():
         for e in d.entries:
             title, link = clean(e.get("title")), e.get("link", "")
             if not title or not link: continue
+            if not f.get("trusted") and not is_crime(title + " " + clean(e.get("summary"))): continue  # crime news only
             key = re.sub(r"\W+", "", title.lower())[:80]
             if key in seen or link in seen: continue
             seen.update([key, link])
@@ -165,7 +170,7 @@ def run():
             it = {"id": hashlib.md5(link.encode()).hexdigest()[:12], "title": title,
                   "summary": clean(e.get("summary"))[:SNIPPET] if f["type"] == "news" and clean(e.get("summary")) != title else "",
                   "cat": f["cat"] if f.get("force") else categorize(title, f["cat"]), "source": src, "link": link,
-                  "img": image_of(e), "ts": ts_of(e)}
+                  "img": image_of(e), "ts": ts_of(e), "k": 1}
             if f["type"] == "video" and e.get("yt_videoid"): it["yt"] = e["yt_videoid"]; it["img"] = it["img"] or f"https://i.ytimg.com/vi/{e['yt_videoid']}/hqdefault.jpg"
             items.append(it)
     mp = ROOT / "manual.json"  # your own stories (written in admin.html)
@@ -182,10 +187,10 @@ def run():
             cutoff = (time.time() - KEEP_DAYS * 86400) * 1000
             for old in json.loads(pj.read_text(encoding="utf-8"))["items"]:
                 k = re.sub(r"\W+", "", old["title"].lower())[:80]
-                if old["id"].startswith("m") or old["ts"] < cutoff or old["id"] in have or k in have: continue
+                if old["id"].startswith("m") or not old.get("k") or old["ts"] < cutoff or old["id"] in have or k in have: continue
                 items.append(old); have.add(old["id"]); have.add(k)
         except Exception as ex: print("WARN could not merge old news:", ex)
-    items.sort(key=lambda x: x["ts"], reverse=True)
+    items.sort(key=rank)
     fill_images(items[:MAX_ITEMS])
     forced = {f["cat"] for f in load_feeds() if f.get("force")}
     keep = items[:MAX_ITEMS]; ids = {i["id"] for i in keep}; cnt = {}
@@ -193,7 +198,7 @@ def run():
         if it["cat"] in forced:
             cnt[it["cat"]] = cnt.get(it["cat"], 0) + 1
             if it["id"] not in ids and cnt[it["cat"]] <= 40: keep.append(it)
-    items = sorted(keep, key=lambda x: x["ts"], reverse=True)
+    items = sorted(keep, key=rank)
     (ROOT / "news.json").write_text(json.dumps({"updated": int(time.time() * 1000), "items": items}, ensure_ascii=False), encoding="utf-8")
     print(f"Saved {len(items)} items")
 

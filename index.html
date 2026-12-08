@@ -3,94 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>महाराष्ट्र बातम्या 24x7 – ताज्या मराठी बातम्या</title>
+<title>महाराष्ट्र बातम्या 24x7 – ताज्या क्राईम बातम्या</title>
 <link rel="icon" href="favicon.png">
-<meta name="description" content="महाराष्ट्र बातम्या 24x7 – महाराष्ट्र आणि भारतातील ताज्या मराठी बातम्या आणि व्हिडिओ, २४ तास.">
+<meta name="description" content="महाराष्ट्र बातम्या 24x7 – महाराष्ट्र आणि भारतातील ताज्या मराठी क्राईम बातम्या, भंडारा, साकोली, उमरेड, नागपूर, नाशिक, पुणे, मुंबई येथून.">
 <meta property="og:title" content="महाराष्ट्र बातम्या 24x7"><meta property="og:image" content="logo.png"><meta name="theme-color" content="#12306b">
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f2ec;--card:#fff;--tx:#1b1b1f;--mu:#6b6b73;--br:#e6e2d8;--sf:#e8680c;--bl:#12306b;--gd:#ffc83d;--sh:0 2px 10px rgba(20,30,60,.08)}
-:root[data-theme="dark"]{--bg:#0f1116;--card:#1a1d25;--tx:#f0eee8;--mu:#9a9aa5;--br:#2a2e39;--sh:0 2px 12px rgba(0,0,0,.4);color-scheme:dark}
+:root{--f:1;--bg:#f4f2ec;--card:#fff;--tx:#1b1b1f;--mu:#5f5f68;--br:#e6e2d8;--sf:#e8680c;--bl:#12306b;--gd:#ffc83d;--sh:0 2px 10px rgba(20,30,60,.08)}
+:root[data-theme="dark"]{--bg:#0f1116;--card:#1a1d25;--tx:#f0eee8;--mu:#a6a6b0;--br:#2a2e39;--sh:0 2px 12px rgba(0,0,0,.4);color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;line-height:1.55;transition:background .3s,color .3s}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;font-size:calc(17px*var(--f));line-height:1.6;transition:background .3s,color .3s}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 header{background:linear-gradient(120deg,#0b1f4d,#12306b 55%,#1d4a9c);color:#fff;position:relative}
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--sf),var(--gd),var(--sf));background-size:200%;animation:flow 4s linear infinite}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
-.lg{width:62px;height:62px;border-radius:50%;box-shadow:0 0 0 3px var(--gd),0 0 18px rgba(255,200,61,.55);animation:glow 3s ease-in-out infinite}
-.nm{font-size:clamp(19px,4.6vw,32px);font-weight:800;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.35)}
-.nm b{background:linear-gradient(90deg,#ffc83d,#ff8a2b,#fff1b0,#ffc83d);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 3.5s linear infinite;text-shadow:none}
-.tg{display:block;font-size:13px;font-weight:400;color:#cfd8f5;letter-spacing:.3px;margin-top:2px}
-.act{display:flex;gap:8px;align-items:center}
-#q{width:150px;border:0;border-radius:20px;padding:8px 14px;font:inherit;font-size:14px;background:rgba(255,255,255,.16);color:#fff;outline:0;transition:width .3s,background .3s}
-#q::placeholder{color:#d5dcf3}#q:focus{width:210px;background:rgba(255,255,255,.28)}
-.ib{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:50%;width:38px;height:38px;font-size:17px;cursor:pointer;transition:transform .2s,background .2s}.ib:hover{transform:rotate(20deg) scale(1.08);background:rgba(255,255,255,.3)}
-.tick{background:var(--sf);color:#fff;display:flex;overflow:hidden;white-space:nowrap}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;min-width:0}
+.lg{width:60px;height:60px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--gd),0 0 16px rgba(255,200,61,.5);animation:glow 3s ease-in-out infinite}
+.nm{font-size:clamp(19px,4.6vw,32px);font-weight:800;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.nm b{background:linear-gradient(90deg,#ffc83d,#ff8a2b,#fff1b0,#ffc83d);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 3.5s linear infinite}
+.tg{display:block;font-size:.8em;font-weight:400;color:#cfd8f5;margin-top:2px}
+.act{display:flex;gap:6px;flex:none}.ib{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:12px;min-width:42px;height:42px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}.ib:hover{background:rgba(255,255,255,.3);transform:translateY(-2px)}
+.tick{background:var(--sf);color:#fff;display:flex;overflow:hidden;white-space:nowrap;font-size:.95em}
 .tick span{background:#b3430a;padding:6px 14px;font-weight:800;flex:none;position:relative;z-index:2}
 .tick span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:7px;animation:pulse 1.2s infinite}
-.tick div{padding:6px 0 6px 100%;animation:mv 70s linear infinite}.tick:hover div{animation-play-state:paused}
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--br)}
+.tick div{padding:6px 0 6px 100%;animation:mv 80s linear infinite}.tick:hover div{animation-play-state:paused}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--br)}
 .nv{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}.nv::-webkit-scrollbar{display:none}
-.nv button{flex:none;border:1px solid var(--br);background:var(--card);color:var(--tx);border-radius:22px;padding:5px 15px;font:inherit;cursor:pointer;transition:all .2s}
+.nv button{flex:none;border:1px solid var(--br);background:var(--card);color:var(--tx);border-radius:24px;padding:7px 16px;min-height:42px;font:inherit;font-size:.95em;cursor:pointer;transition:all .2s}
 .nv button:hover{transform:translateY(-2px);border-color:var(--sf)}
 .nv button.on{background:linear-gradient(135deg,var(--sf),#ff9a3d);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(232,104,12,.35)}
-.nv button.ct{background:var(--bl);color:#fff;border-color:var(--bl)}.nv button.ct.on{background:linear-gradient(135deg,var(--sf),#ff9a3d)}
-main{padding:16px}h2{margin:20px 0 12px;font-size:22px;border-left:5px solid var(--sf);padding-left:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.nv button.mk{background:var(--bl);color:#fff;border-color:var(--bl)}.nv button.mk.on{background:linear-gradient(135deg,var(--sf),#ff9a3d)}
+main{padding:14px 16px 10px}
+.srch{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 4px}
+#q{flex:1;min-width:200px;font:inherit;padding:11px 16px;border:2px solid var(--br);border-radius:26px;background:var(--card);color:var(--tx);outline:0;transition:border-color .2s}#q:focus{border-color:var(--sf)}
+#up{color:var(--mu);font-size:.85em}
+h2{margin:22px 0 4px;font-size:1.35em;border-left:6px solid var(--sf);padding-left:10px;line-height:1.3}.hs{margin:0 0 12px;color:var(--mu);font-size:.9em;padding-left:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
 .vrow{display:grid;grid-auto-flow:column;grid-auto-columns:min(290px,82%);gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}.vrow .card{scroll-snap-align:start}
-.card{background:var(--card);border:1px solid var(--br);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);opacity:0;transform:translateY(16px);animation:up .5s ease forwards;animation-delay:calc(var(--i,0)*45ms);transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-5px);box-shadow:0 10px 26px rgba(20,30,60,.18)}
+.card{background:var(--card);border:1px solid var(--br);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);opacity:0;transform:translateY(16px);animation:up .5s ease forwards;animation-delay:calc(var(--i,0)*45ms);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 26px rgba(20,30,60,.18)}.card.own{border:2px solid var(--sf)}
 .th{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--bl),var(--sf));position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .th img{transform:scale(1.07)}
-.b{padding:13px;display:flex;flex-direction:column;gap:7px;flex:1}.card h3{margin:0;font-size:18px;line-height:1.35}
-.sn{color:var(--mu);font-size:15px}.meta{font-size:13px;color:var(--mu)}
-.tag{background:var(--sf);color:#fff;border-radius:6px;padding:0 9px;font-size:12px;width:fit-content}
-.ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:4px}
-.ft a{color:#2f6df0;font-weight:600;text-decoration:none}:root[data-theme="dark"] .ft a{color:#8fb0ff}.ft a:hover{text-decoration:underline}
-.wa{background:#25d366;color:#fff!important;border-radius:16px;padding:2px 11px;font-size:13px;font-weight:600;text-decoration:none!important}
-.hero{grid-column:span 2}.hero h3{font-size:24px}@media(max-width:620px){.hero{grid-column:auto}.hero h3{font-size:20px}}
-.play{cursor:pointer}.pb{position:relative;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;transition:transform .2s;animation:pulse 2s infinite}.play:hover .pb{transform:scale(1.15)}
-.sk{height:300px;border-radius:14px;background:linear-gradient(100deg,var(--card) 30%,var(--br) 50%,var(--card) 70%);background-size:300% 100%;animation:flow 1.4s linear infinite}
-.empty{color:var(--mu);padding:24px;border:1px dashed var(--br);border-radius:12px;text-align:center}
-#more{display:block;margin:22px auto;background:linear-gradient(135deg,var(--sf),#ff9a3d);color:#fff;border:0;border-radius:24px;padding:11px 28px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(232,104,12,.4);transition:transform .2s}#more:hover{transform:translateY(-2px) scale(1.03)}#more[hidden]{display:none}
+.b{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}.card h3{margin:0;font-size:1.12em;line-height:1.4}
+.sn{color:var(--mu);font-size:.93em}.meta{font-size:.8em;color:var(--mu)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{background:var(--bl);color:#fff;border-radius:7px;padding:0 9px;font-size:.78em}.tag.o{background:var(--sf)}
+.ft{margin-top:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:6px}
+.rd{flex:1;text-align:center;background:var(--bl);color:#fff!important;text-decoration:none;font-weight:700;padding:9px 12px;border-radius:12px;min-height:42px;display:flex;align-items:center;justify-content:center;transition:filter .2s}.rd:hover{filter:brightness(1.2)}
+.wa{background:#25d366;color:#fff!important;border-radius:12px;padding:9px 14px;font-weight:700;text-decoration:none;min-height:42px;display:flex;align-items:center}
+.hero{grid-column:span 2}.hero h3{font-size:1.5em}@media(max-width:640px){.hero{grid-column:auto}.hero h3{font-size:1.2em}}
+.play{cursor:pointer}.pb{position:relative;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;animation:pulse 2s infinite}
+.sk{height:300px;border-radius:16px;background:linear-gradient(100deg,var(--card) 30%,var(--br) 50%,var(--card) 70%);background-size:300% 100%;animation:flow 1.4s linear infinite}
+.empty{color:var(--mu);padding:26px;border:2px dashed var(--br);border-radius:14px;text-align:center;margin-top:16px}
+#more{display:block;margin:22px auto;background:linear-gradient(135deg,var(--sf),#ff9a3d);color:#fff;border:0;border-radius:28px;padding:13px 32px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(232,104,12,.4);transition:transform .2s}#more:hover{transform:translateY(-2px) scale(1.03)}#more[hidden]{display:none}
 .cc{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--br);border-radius:18px;box-shadow:var(--sh);overflow:hidden;animation:up .5s ease both}
 .ch{background:linear-gradient(120deg,#0b1f4d,#1d4a9c);color:#fff;padding:22px;display:flex;align-items:center;gap:16px}.ch img{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 3px var(--gd)}
-.ch h3{margin:0;font-size:24px}.ch p{margin:2px 0 0;color:#cfd8f5}
+.ch h3{margin:0;font-size:1.4em}.ch p{margin:2px 0 0;color:#cfd8f5;font-size:.9em}
 .cl{padding:8px 20px 20px}.cr{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--br)}
 .ci{width:44px;height:44px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
-.cr small{display:block;color:var(--mu);font-size:13px}.cr a,.cr span{color:var(--tx);font-weight:600;text-decoration:none;word-break:break-all}
-.bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.bt a{flex:1;min-width:130px;text-align:center;padding:10px;border-radius:10px;color:#fff;font-weight:700;text-decoration:none;transition:transform .2s}.bt a:hover{transform:translateY(-3px)}
+.cr small{display:block;color:var(--mu);font-size:.8em}.cr a{color:var(--tx);font-weight:600;text-decoration:none;word-break:break-word}
+.bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.bt a{flex:1;min-width:130px;text-align:center;padding:11px;border-radius:12px;color:#fff;font-weight:700;text-decoration:none;transition:transform .2s}.bt a:hover{transform:translateY(-3px)}
 .sd{margin:18px 0 0;padding:14px;border-radius:12px;background:var(--bg);display:grid;gap:8px}
-.sd input,.sd textarea{font:inherit;padding:9px;border:1px solid var(--br);border-radius:8px;background:var(--card);color:var(--tx);width:100%}
-.sd button{background:#25d366;color:#fff;border:0;border-radius:8px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
+.sd input,.sd textarea{font:inherit;padding:10px;border:1px solid var(--br);border-radius:10px;background:var(--card);color:var(--tx);width:100%}
+.sd button{background:#25d366;color:#fff;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}.modal.on{display:flex;animation:fade .25s}
 .in{width:min(900px,100%)}.in iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}.in h3{color:#fff}.in a{color:#ffb061}
-.x{position:absolute;top:12px;right:16px;background:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
-#top{position:fixed;right:16px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--bl);color:#fff;font-size:20px;cursor:pointer;box-shadow:var(--sh);opacity:0;transform:translateY(20px);pointer-events:none;transition:all .3s;z-index:9}#top.on{opacity:1;transform:none;pointer-events:auto}
-footer{background:#0b1f4d;color:#cfd8f5;text-align:center;padding:26px 16px;font-size:14px;margin-top:30px}footer b{color:var(--gd)}footer a{color:#ffc83d}
+.x{position:absolute;top:12px;right:16px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer}
+#top{position:fixed;right:16px;bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:var(--bl);color:#fff;font-size:20px;cursor:pointer;box-shadow:var(--sh);opacity:0;transform:translateY(20px);pointer-events:none;transition:all .3s;z-index:9}#top.on{opacity:1;transform:none;pointer-events:auto}
+footer{background:#0b1f4d;color:#cfd8f5;text-align:center;padding:26px 16px;font-size:.85em;margin-top:30px}footer b{color:var(--gd)}footer a{color:#ffc83d}
 @keyframes up{to{opacity:1;transform:none}}@keyframes flow{to{background-position:-250% 0}}@keyframes mv{to{transform:translateX(-100%)}}
 @keyframes pulse{50%{opacity:.55;transform:scale(.92)}}@keyframes glow{50%{box-shadow:0 0 0 3px var(--gd),0 0 28px rgba(255,200,61,.9)}}@keyframes fade{from{opacity:0}}
-@media(max-width:560px){.lg{width:52px;height:52px}#q{width:44px;padding:8px;color:transparent}#q:focus{width:140px;color:#fff}.tg{display:none}}
+@media(max-width:560px){.lg{width:50px;height:50px}.tg{display:none}.ib{min-width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap hd">
  <a class="brand" href="#"><img class="lg" src="logo.png" alt="महाराष्ट्र बातम्या 24x7"><span class="nm">महाराष्ट्र बातम्या <b>24x7</b><span class="tg">महाराष्ट्राचा आवाज, बातम्यांचा विश्वास!</span></span></a>
- <div class="act"><input id="q" placeholder="🔍 शोधा" aria-label="शोधा"><button class="ib" id="thm" title="डार्क / लाइट">🌓</button></div>
+ <div class="act"><button class="ib" id="fm" title="अक्षरे लहान करा" aria-label="अक्षरे लहान करा">अ−</button><button class="ib" id="fp" title="अक्षरे मोठी करा" aria-label="अक्षरे मोठी करा">अ+</button><button class="ib" id="thm" title="डार्क / लाइट" aria-label="डार्क किंवा लाइट मोड">🌓</button></div>
 </div></header>
 <div class="tick"><span>ताज्या</span><div id="tk">बातम्या लोड होत आहेत…</div></div>
 <nav><div class="wrap nv" id="nav"></div></nav>
 <main class="wrap">
  <section id="nv">
+  <div class="srch"><input id="q" type="search" placeholder="🔍 बातम्या शोधा (उदा. भंडारा, अटक)" aria-label="बातम्या शोधा"><span id="up"></span></div>
+  <h2 id="oh" hidden>✍ आमच्या ताज्या बातम्या</h2><p class="hs" id="os" hidden>आमच्या प्रतिनिधींनी स्वतः दिलेल्या बातम्या</p><div class="grid" id="og"></div>
   <h2 id="vh" hidden>🎬 व्हिडिओ</h2><div class="vrow" id="vg"></div>
-  <h2 id="nh">📰 ताज्या बातम्या</h2><div class="grid" id="ng"></div>
-  <div id="em" class="empty" hidden>या विभागात सध्या बातम्या नाहीत.</div>
+  <h2 id="nh" hidden>🚨 ताज्या क्राईम बातम्या</h2><p class="hs" id="ns" hidden>महाराष्ट्र व भारतातील विश्वसनीय वृत्तस्रोतांकडून · पूर्ण बातमीसाठी “पूर्ण बातमी वाचा” दाबा</p><div class="grid" id="ng"></div>
+  <div id="em" class="empty" hidden></div>
   <button id="more" hidden>आणखी बातम्या</button>
  </section>
  <section id="cv" hidden>
-  <h2>📞 संपर्क साधा</h2>
+  <h2>📞 संपर्क साधा</h2><p class="hs">बातमी, जाहिरात किंवा चौकशीसाठी आम्हाला थेट संपर्क करा</p>
   <div class="cc">
    <div class="ch"><img src="logo.png" alt=""><div><h3>श्री. जयंत कृष्णराव बडवाईक</h3><p>Mr. Jayant Krushnarao Badwaik · पत्रकार व संपादक</p></div></div>
    <div class="cl">
@@ -110,19 +113,23 @@ footer{background:#0b1f4d;color:#cfd8f5;text-align:center;padding:26px 16px;font
   </div>
  </section>
 </main>
-<div class="modal" id="md"><button class="x" id="mx">✕</button><div class="in" id="mi"></div></div>
+<div class="modal" id="md"><button class="x" id="mx" aria-label="बंद करा">✕</button><div class="in" id="mi"></div></div>
 <button id="top" aria-label="वर जा">↑</button>
 <footer><div><b>महाराष्ट्र बातम्या 24x7</b> ™ · संपादक: श्री. जयंत बडवाईक · <a href="tel:+919850302488">+91 98503 02488</a> · <a href="mailto:jayantbadwaik30@gmail.com">ईमेल</a></div>
 <div style="margin-top:8px"><a href="about.html">आमच्याबद्दल</a> · <a href="services.html">सेवा</a> · <a href="privacy.html">गोपनीयता धोरण</a> · <a href="disclaimer.html">अस्वीकरण</a> · <a href="#contact">संपर्क</a></div>
-<div style="margin-top:6px;opacity:.8">बातम्यांचे हक्क संबंधित प्रकाशकांचे आहेत. येथे फक्त शीर्षक व थोडक्यात मजकूर दाखवला जातो; पूर्ण बातमीसाठी मूळ दुव्यावर जा.</div></footer>
+<div style="margin-top:6px;opacity:.8">इतर प्रकाशकांच्या बातम्यांचे हक्क संबंधित प्रकाशकांचे आहेत; येथे फक्त शीर्षक व थोडक्यात मजकूर दाखवला जातो. बातम्यांतील आरोपी न्यायालयात दोषी सिद्ध होईपर्यंत निर्दोष मानले जातात.</div></footer>
 <script>
-const CATS=["सर्व","महाराष्ट्र","मुंबई","पुणे","नाशिक","नागपूर","भंडारा","साकोली","उमरेड","भारत","राजकारण","क्राईम","क्रीडा","मनोरंजन","व्यवसाय"];
-let cur="सर्व",items=[],shown=24,view="news",term="",loaded=false;const $=i=>document.getElementById(i);
+const PIN=7*864e5,FS=[1,1.12,1.25,1.4];
+let cur="सर्व",items=[],shown=24,view="news",term="",loaded=false,upd=0,fs=1;const $=i=>document.getElementById(i);
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const ok=u=>/^(https?:\/\/|uploads\/)/i.test(u||"")?u:"";
 const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?m+" मिनिटांपूर्वी":m<1440?Math.round(m/60)+" तासांपूर्वी":Math.round(m/1440)+" दिवसांपूर्वी"};
-function nav(){$("nav").innerHTML=CATS.map(c=>`<button class="${view==="news"&&c===cur?"on":""}" data-c="${c}">${c}</button>`).join("")+`<button class="ct ${view==="contact"?"on":""}" data-c="#contact">📞 संपर्क</button><button data-c="about.html">ℹ️ आमच्याबद्दल</button><button data-c="services.html">🛠 सेवा</button>`}
-$("nav").onclick=e=>{const c=e.target.dataset.c;if(!c)return;if(c.endsWith(".html")){location.href=c;return}if(c==="#contact"){location.hash="contact"}else{cur=c;shown=24;if(view!=="news")location.hash="";setView("news")}};
+try{fs=+localStorage.getItem("m247fs")||1}catch(e){}
+const setFs=n=>{fs=Math.max(0,Math.min(3,n));document.documentElement.style.setProperty("--f",FS[fs]);try{localStorage.setItem("m247fs",fs)}catch(e){}};
+$("fm").onclick=()=>setFs(fs-1);$("fp").onclick=()=>setFs(fs+1);setFs(fs);
+function nav(){const t=[["सर्व","🏠 मुख्य"],["own","✍ आमच्या बातम्या"],["crime","🚨 क्राईम बातम्या"]];
+ $("nav").innerHTML=t.map(([k,l])=>`<button class="${view==="news"&&k===cur?"on":""}" data-c="${k}">${l}</button>`).join("")+`<button class="mk ${view==="contact"?"on":""}" data-c="#contact">📞 संपर्क</button><button class="mk" data-c="about.html">ℹ️ आमच्याबद्दल</button><button class="mk" data-c="services.html">🛠 सेवा</button>`}
+$("nav").onclick=e=>{const c=e.target.dataset.c;if(!c)return;if(c.endsWith(".html")){location.href=c;return}if(c==="#contact"){location.hash="contact";return}cur=c;shown=24;if(view!=="news")location.hash="";setView("news")};
 function setView(v){view=v;$("nv").hidden=v!=="news";$("cv").hidden=v!=="contact";nav();render();scrollTo({top:0})}
 addEventListener("hashchange",()=>setView(location.hash==="#contact"?"contact":"news"));
 const FB="this.onerror=null;this.src='logo.png';this.style.objectFit='contain';this.style.padding='10%'";
@@ -131,14 +138,23 @@ function card(n,i,hero){
  const th=n.yt?`<div class="th play" data-y="${esc(n.yt)}" data-t="${esc(n.title)}">${im}<span class="pb">▶</span></div>`:`<div class="th">${im}</div>`;
  const href=n.own?"a/"+encodeURIComponent(n.id)+".html":ok(n.link),tgt=n.own?"":' target="_blank" rel="noopener"';
  const wa="https://wa.me/?text="+encodeURIComponent(n.title+" "+(n.own?new URL(href,location.href).href:(n.link||location.href)));
- return `<article class="card ${hero?"hero":""}" style="--i:${i%12}">${th}<div class="b"><span class="tag">${esc(n.cat)}</span>${n.own?'<span class="tag" style="background:var(--bl);margin-left:6px">✍ आमची बातमी</span>':""}<h3>${esc(n.title)}</h3>${n.summary?`<div class="sn">${esc(n.summary)}</div>`:""}<div class="meta">${esc(n.source)} · ${ago(n.ts)}</div><div class="ft"><a href="${esc(href)}"${tgt}>संपूर्ण बातमी →</a><a class="wa" href="${wa}" target="_blank" rel="noopener">शेअर</a></div></div></article>`}
+ return `<article class="card ${n.own?"own":""} ${hero?"hero":""}" style="--i:${i%12}">${th}<div class="b"><div class="tags"><span class="tag">${esc(n.cat)}</span>${n.own?'<span class="tag o">✍ आमची बातमी</span>':""}</div><h3>${esc(n.title)}</h3>${n.summary?`<div class="sn">${esc(n.summary)}</div>`:""}<div class="meta">${esc(n.source)} · ${ago(n.ts)}</div><div class="ft"><a class="rd" href="${esc(href)}"${tgt}>पूर्ण बातमी वाचा →</a><a class="wa" href="${wa}" target="_blank" rel="noopener" aria-label="WhatsApp वर शेअर करा">💬 शेअर</a></div></div></article>`}
 function render(){
  if(view!=="news")return;
  if(!loaded){$("ng").innerHTML='<div class="sk"></div>'.repeat(6);return}
- const t=term.toLowerCase(),l=items.filter(n=>(cur==="सर्व"||n.cat===cur)&&(!t||(n.title+" "+n.summary).toLowerCase().includes(t))),v=l.filter(n=>n.yt).slice(0,10),nws=l.filter(n=>!n.yt);
+ const t=term.toLowerCase(),now=Date.now(),isOwn=cur==="own";
+ const l=items.filter(n=>(cur==="सर्व"||(isOwn?n.own:!n.own))&&(!t||(n.title+" "+n.summary).toLowerCase().includes(t)));
+ const pin=n=>n.own&&now-n.ts<PIN;
+ const og=l.filter(n=>isOwn||pin(n)).sort((a,b)=>b.ts-a.ts),rest=isOwn?[]:l.filter(n=>!pin(n)),v=rest.filter(n=>n.yt).slice(0,10),nws=rest.filter(n=>!n.yt);
+ $("oh").hidden=$("os").hidden=!og.length;$("oh").textContent=isOwn?"✍ आमच्या सर्व बातम्या":"✍ आमच्या ताज्या बातम्या";
+ $("og").innerHTML=og.map((n,i)=>card(n,i,i===0&&!t)).join("");
  $("vh").hidden=!v.length;$("vg").innerHTML=v.map((n,i)=>card(n,i)).join("");
- $("ng").innerHTML=nws.slice(0,shown).map((n,i)=>card(n,i,i===0&&shown===24&&!t)).join("");
- $("em").hidden=l.length>0;$("more").hidden=nws.length<=shown;$("more").textContent="आणखी बातम्या ("+Math.max(0,nws.length-shown)+")";
+ $("nh").hidden=$("ns").hidden=!nws.length;
+ $("ng").innerHTML=nws.slice(0,shown).map((n,i)=>card(n,i)).join("");
+ const none=!og.length&&!v.length&&!nws.length;$("em").hidden=!none;
+ $("em").textContent=t?"“"+term+"” साठी बातम्या सापडल्या नाहीत. दुसरा शब्द वापरून पाहा.":isOwn?"अजून आमच्या स्वतःच्या बातम्या नाहीत. लवकरच येथे दिसतील.":"या विभागात सध्या बातम्या नाहीत. थोड्या वेळाने पुन्हा पाहा.";
+ $("more").hidden=nws.length<=shown;$("more").textContent="आणखी बातम्या दाखवा ("+Math.max(0,nws.length-shown)+")";
+ $("up").textContent=upd?"शेवटचे अद्यतन: "+ago(upd):"";
  $("tk").textContent=items.filter(n=>!n.yt).slice(0,10).map(n=>n.title).join("  •  ")||"महाराष्ट्र बातम्या 24x7 मध्ये आपले स्वागत आहे"}
 $("more").onclick=()=>{shown+=24;render()};
 if("IntersectionObserver" in window)new IntersectionObserver(e=>{if(e[0].isIntersecting&&!$("more").hidden)$("more").click()},{rootMargin:"300px"}).observe($("more"));
@@ -151,7 +167,7 @@ const cl=()=>{$("md").classList.remove("on");$("mi").innerHTML=""};$("mx").oncli
 $("sf").onsubmit=e=>{e.preventDefault();const t="नमस्कार, महाराष्ट्र बातम्या 24x7 साठी बातमी:\n"+$("sm").value+($("sn").value?"\n- "+$("sn").value:"");open("https://wa.me/919850302488?text="+encodeURIComponent(t),"_blank")};
 addEventListener("scroll",()=>$("top").classList.toggle("on",scrollY>600),{passive:true});$("top").onclick=()=>scrollTo({top:0});
 view=location.hash==="#contact"?"contact":"news";$("nv").hidden=view!=="news";$("cv").hidden=view!=="contact";nav();render();
-fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{items=d.items||[];loaded=true;render()}).catch(()=>{loaded=true;items=[];render();$("em").hidden=false;$("em").textContent="बातम्या लोड होऊ शकल्या नाहीत."});
+fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{items=d.items||[];upd=d.updated||0;loaded=true;render()}).catch(()=>{loaded=true;items=[];render();$("em").hidden=false;$("em").textContent="बातम्या लोड होऊ शकल्या नाहीत. इंटरनेट तपासून पुन्हा प्रयत्न करा."});
 </script>
 </body>
 </html>

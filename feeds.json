@@ -1,80 +1,96 @@
 {
-  "_help": "Add or remove feeds here. type: news or video. cat = default category. enabled:false skips a feed. Test all: python fetch_news.py --check. A feed that fails is skipped with a warning (it never breaks the site). To add a town: {\"gnews\":\"TownNameInMarathi\"} – the tab name is the same text; also add it to CATS in index.html.",
-  "feeds": [
-    {
-      "name": "Google News – महाराष्ट्र",
-      "type": "news",
-      "cat": "महाराष्ट्र",
-      "enabled": true,
-      "url": "https://news.google.com/rss/search?q=%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0&hl=mr&gl=IN&ceid=IN:mr"
-    },
-    {
-      "name": "Google News – भारत",
-      "type": "news",
-      "cat": "भारत",
-      "enabled": true,
-      "url": "https://news.google.com/rss/search?q=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4&hl=mr&gl=IN&ceid=IN:mr"
-    },
-    {
-      "name": "Google News – नाशिक",
-      "type": "news",
-      "cat": "नाशिक",
-      "enabled": true,
-      "url": "https://news.google.com/rss/search?q=%E0%A4%A8%E0%A4%BE%E0%A4%B6%E0%A4%BF%E0%A4%95&hl=mr&gl=IN&ceid=IN:mr"
-    },
-    {
-      "gnews": "उमरेड",
-      "enabled": true
-    },
-    {
-      "gnews": "साकोली",
-      "enabled": true
-    },
-    {
-      "gnews": "भंडारा",
-      "enabled": true
-    },
-    {
-      "name": "Maharashtra Times",
-      "type": "news",
-      "cat": "महाराष्ट्र",
-      "enabled": true,
-      "url": "https://maharashtratimes.com/rssfeedsdefault.cms"
-    },
-    {
-      "name": "Loksatta (देश-विदेश)",
-      "type": "news",
-      "cat": "भारत",
-      "enabled": true,
-      "url": "https://www.loksatta.com/desh-videsh/feed/"
-    },
-    {
-      "name": "News18 Lokmat",
-      "type": "news",
-      "cat": "महाराष्ट्र",
-      "enabled": true,
-      "url": "https://lokmat.news18.com/rss/program.xml"
-    },
-    {
-      "name": "Lokmat (क्रीडा)",
-      "type": "news",
-      "cat": "क्रीडा",
-      "enabled": true,
-      "url": "https://www.lokmat.com/rss/sports.xml"
-    },
-    {
-      "name": "Loksawal",
-      "type": "news",
-      "cat": "महाराष्ट्र",
-      "enabled": true,
-      "url": "https://www.loksawal.com/rss/latest-posts"
-    },
-    {
-      "name": "YouTube channel (put real channel_id)",
-      "type": "video",
-      "cat": "महाराष्ट्र",
-      "enabled": false,
-      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=PUT_CHANNEL_ID_HERE"
-    }
-  ]
+ "_help": "Only CRIME news is kept: Google News feeds search crime words, other feeds are filtered by crime keywords in fetch_news.py (CRIME list). Add a town: copy one of the Google News lines and change the town name; also add the town to the tab list in index.html. enabled:false skips a feed. Test: python fetch_news.py --check",
+ "feeds": [
+  {
+   "gnews": "महाराष्ट्र (गुन्हा OR अटक OR पोलीस OR हत्या OR चोरी OR फसवणूक)",
+   "cat": "महाराष्ट्र",
+   "force": false,
+   "name": "Google News – महाराष्ट्र क्राईम",
+   "enabled": true
+  },
+  {
+   "gnews": "भारत (गुन्हा OR अटक OR पोलीस OR हत्या OR चोरी OR फसवणूक)",
+   "cat": "भारत",
+   "force": false,
+   "name": "Google News – भारत क्राईम",
+   "enabled": true
+  },
+  {
+   "gnews": "मुंबई (गुन्हा OR अटक OR पोलीस OR हत्या OR चोरी OR फसवणूक)",
+   "cat": "मुंबई",
+   "name": "Google News – मुंबई क्राईम",
+   "enabled": true
+  },
+  {
+   "gnews": "पुणे (गुन्हा OR अटक OR पोलीस OR हत्या OR चोरी OR फसवणूक)",
+   "cat": "पुणे",
+   "name": "Google News – पुणे क्राईम",
+   "enabled": true
+  },
+  {
+   "gnews": "नागपूर (गुन्हा OR अटक OR पोलीस OR हत्या OR चोरी OR फसवणूक)",
+   "cat": "नागपूर",
+   "name": "Google News – नागपूर क्राईम",
+   "enabled": true
+  },
+  {
+   "gnews": "नाशिक (गुन्हा OR अटक OR पोलीस OR हत्या OR चोरी OR फसवणूक)",
+   "cat": "नाशिक",
+   "name": "Google News – नाशिक क्राईम",
+   "enabled": true
+  },
+  {
+   "gnews": "भंडारा (गुन्हा OR अटक OR पोलीस OR हत्या OR चोरी OR फसवणूक)",
+   "cat": "भंडारा",
+   "name": "Google News – भंडारा क्राईम",
+   "enabled": true
+  },
+  {
+   "gnews": "साकोली (गुन्हा OR अटक OR पोलीस OR हत्या OR चोरी OR फसवणूक)",
+   "cat": "साकोली",
+   "name": "Google News – साकोली क्राईम",
+   "enabled": true
+  },
+  {
+   "gnews": "उमरेड (गुन्हा OR अटक OR पोलीस OR हत्या OR चोरी OR फसवणूक)",
+   "cat": "उमरेड",
+   "name": "Google News – उमरेड क्राईम",
+   "enabled": true
+  },
+  {
+   "name": "Maharashtra Times",
+   "type": "news",
+   "cat": "महाराष्ट्र",
+   "enabled": true,
+   "url": "https://maharashtratimes.com/rssfeedsdefault.cms"
+  },
+  {
+   "name": "Loksatta (देश-विदेश)",
+   "type": "news",
+   "cat": "भारत",
+   "enabled": true,
+   "url": "https://www.loksatta.com/desh-videsh/feed/"
+  },
+  {
+   "name": "News18 Lokmat",
+   "type": "news",
+   "cat": "महाराष्ट्र",
+   "enabled": true,
+   "url": "https://lokmat.news18.com/rss/program.xml"
+  },
+  {
+   "name": "Loksawal",
+   "type": "news",
+   "cat": "महाराष्ट्र",
+   "enabled": true,
+   "url": "https://www.loksawal.com/rss/latest-posts"
+  },
+  {
+   "name": "YouTube channel (put real channel_id)",
+   "type": "video",
+   "cat": "महाराष्ट्र",
+   "enabled": false,
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=PUT_CHANNEL_ID_HERE"
+  }
+ ]
 }
