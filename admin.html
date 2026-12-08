@@ -15,7 +15,7 @@ label{font-weight:600;font-size:15px;display:grid;gap:5px}
 input,textarea,select{font:inherit;font-size:17px;padding:12px;border:1px solid var(--br);border-radius:10px;background:var(--bg);color:var(--tx);width:100%}
 .pick{display:flex;gap:8px;flex-wrap:wrap}.pick label{flex:1;min-width:140px;position:relative;background:var(--bg);border:2px dashed var(--br);border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer}
 .pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-.pv{display:flex;gap:8px;flex-wrap:wrap}.pv img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+.pv{display:flex;gap:8px;flex-wrap:wrap}.pv img{width:84px;height:84px;object-fit:cover;border-radius:10px;display:block}.pi{position:relative}.pi b{position:absolute;left:4px;bottom:4px;background:var(--sf);color:#fff;font-size:11px;padding:0 6px;border-radius:6px}.pi button{position:absolute;top:3px;right:3px;width:26px;height:26px;padding:0;border-radius:50%;font-size:14px;background:#d33}
 button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px;background:var(--sf);color:#fff;cursor:pointer;width:100%;font-size:18px}button:disabled{opacity:.5}
 .note{font-size:14px;color:var(--mu)}#msg{font-weight:600}.ok{color:#1a9b4b}.er{color:#d33}
 .item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--br);padding:10px 0;align-items:center}.item a{color:var(--bl);font-weight:600}
@@ -40,8 +40,8 @@ details summary{cursor:pointer;font-weight:600}
  <label>बातमीदाराचे नाव<input id="src" placeholder="उदा. जयंत बडवाईक"></label>
  <div class="pick">
   <label>📷 मुख्य फोटो<input id="im" type="file" accept="image/*"></label>
-  <label>🖼 आणखी फोटो<input id="ex" type="file" accept="image/*" multiple></label>
- </div><div class="pv" id="pv"></div>
+  <label>🖼 आणखी फोटो जोडा<input id="ex" type="file" accept="image/*" multiple></label>
+ </div><div class="note">आणखी फोटो एकापेक्षा जास्त वेळा निवडून जोडता येतात (जास्तीत जास्त १०). चुकीचा फोटो ✕ दाबून काढा.</div><div class="pv" id="pv"></div><div class="note" id="cnt"></div>
  <label>YouTube व्हिडिओ लिंक (ऐच्छिक)<input id="yt" inputmode="url" placeholder="https://youtu.be/…"></label>
  <div id="msg" class="note"></div>
 </form>
@@ -70,8 +70,14 @@ async function shrink(file,max=1280){const url=URL.createObjectURL(file);
  const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
  c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);return c.toDataURL("image/jpeg",.82).split(",")[1]}
 async function up(file,i){const path="uploads/"+Date.now()+"-"+i+".jpg";await gh(path,{method:"PUT",body:JSON.stringify({message:"upload photo",content:await shrink(file)})});return path}
-function preview(){const fs=[...($("im").files||[]),...($("ex").files||[])];$("pv").innerHTML=fs.map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join("")}
-$("im").onchange=preview;$("ex").onchange=preview;
+let exFiles=[];
+function preview(){const m=$("im").files[0];let h="";
+ if(m)h+=`<div class="pi"><img src="${URL.createObjectURL(m)}" alt=""><b>मुख्य</b><button type="button" data-m="1" aria-label="काढा">✕</button></div>`;
+ exFiles.forEach((f,i)=>h+=`<div class="pi"><img src="${URL.createObjectURL(f)}" alt=""><button type="button" data-x="${i}" aria-label="काढा">✕</button></div>`);
+ $("pv").innerHTML=h;$("cnt").textContent=exFiles.length?"आणखी फोटो: "+exFiles.length+" निवडले":""}
+$("im").onchange=preview;
+$("ex").onchange=()=>{const room=10-exFiles.length;exFiles.push(...[...$("ex").files].slice(0,Math.max(0,room)));$("ex").value="";preview()};
+$("pv").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.m){$("im").value=""}else if(b.dataset.x!==undefined){exFiles.splice(+b.dataset.x,1)}preview()};
 async function load(){
  if(!$("repo").value||!$("tok").value){$("list").textContent="वर सेटअप भरा (repo आणि token).";return}
  try{const m=await getManual();$("list").innerHTML=m.items.length?m.items.map(n=>`<div class="item"><span>${esc(n.title)}<br><small class="note">${esc(n.cat)}</small></span><span>${n.own?`<a href="a/${esc(n.id)}.html" target="_blank">पाहा</a>`:""}<button data-d="${esc(n.id)}" aria-label="काढा">🗑</button></span></div>`).join(""):"अजून काही नाही.";}
@@ -82,7 +88,7 @@ $("f").onsubmit=async e=>{e.preventDefault();const b=$("go"),g=$("msg");
  if(!$("tok").value){$("setup").open=true;g.textContent="आधी सेटअप भरा.";g.className="er";return}
  b.disabled=true;g.className="note";keep();
  try{
-  const files=[...($("im").files||[])],extra=[...($("ex").files||[])];let img="",photos=[],n=0;
+  const files=[...($("im").files||[])],extra=[...exFiles];let img="",photos=[],n=0;
   for(const f of files){g.textContent="फोटो अपलोड होत आहे… "+(++n)+"/"+(files.length+extra.length);img=await up(f,n)}
   for(const f of extra){g.textContent="फोटो अपलोड होत आहे… "+(++n)+"/"+(files.length+extra.length);photos.push(await up(f,n))}
   const y=ytId($("yt").value),body=$("b").value.trim(),id="m"+Date.now();
@@ -90,7 +96,7 @@ $("f").onsubmit=async e=>{e.preventDefault();const b=$("go"),g=$("msg");
   const item={id,own:true,title:$("t").value.trim(),summary:body.replace(/\s+/g," ").slice(0,170),body,cat:$("c").value,source:$("src").value.trim()||"महाराष्ट्र बातम्या 24x7",link:"",img,photos,ts:Date.now()};
   if(y)item.yt=y;
   g.textContent="प्रसिद्ध होत आहे…";const m=await getManual();await putManual([item,...m.items],m.sha,"add story");
-  $("f").reset();$("pv").innerHTML="";if(sv.cat)$("c").value=sv.cat;$("src").value=JSON.parse(localStorage.getItem("m247")||"{}").src||"";
+  $("f").reset();exFiles=[];preview();if(sv.cat)$("c").value=sv.cat;$("src").value=JSON.parse(localStorage.getItem("m247")||"{}").src||"";
   g.className="ok";g.innerHTML="✔ प्रसिद्ध झाले! १–२ मिनिटांत साइटवर दिसेल. <a href='a/"+id+".html' target='_blank'>बातमी पाहा</a>";load();
  }catch(x){g.className="er";g.textContent="त्रुटी: "+x.message}b.disabled=false};
 load();
